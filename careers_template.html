@@ -29,6 +29,12 @@
   .seenmark { color: var(--muted); font-size: 13px; }
   .seenmark button, #clear { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .open:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (max-width: 700px) {
+    header { position: static; padding: 12px 14px; }
+    main { padding: 4px 14px 30px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+    .chips button { flex: none; }
+  }
 </style>
 <script>
 const wanted = new URLSearchParams(location.search).get("theme");

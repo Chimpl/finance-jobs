@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs in Canada</title>
 <style>
   :root { color-scheme: light; --line:#e3e3e3; --muted:#666; --accent:#0b57d0; --on-accent:#fff; --week:#eef8ee;
@@ -46,6 +47,23 @@
   .intern { background: var(--intern-bg); color: var(--intern); }
   .muted { color: var(--muted); font-size: 13px; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
+  @media (max-width: 700px) {
+    header { position: static; padding: 12px 14px; }
+    main { padding: 10px 14px 30px; }
+    .filters label { flex: 1 1 140px; }
+    .filters select, input[type=search] { width: 100%; box-sizing: border-box; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+    .chips button { flex: none; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: auto; }
+    tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    tr.week { background: var(--week); }
+    td { border: 0; padding: 2px 0; }
+    td:first-child { font-size: 15px; font-weight: 600; }
+    td, a { overflow-wrap: anywhere; }
+    td:nth-child(4)::before { content: "Pay: "; color: var(--muted); }
+    td:nth-child(4) div { display: inline; }
+  }
 </style>
 <script>
 // Set before the page draws so dark mode doesn't flash white. First visit follows Windows/Firefox.
