@@ -46,8 +46,24 @@
   .maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px dashed var(--maybe-line); }
   .intern { background: var(--intern-bg); color: var(--intern); }
   .muted { color: var(--muted); font-size: 13px; }
+  .seg button { white-space: nowrap; }
+  #view { margin-bottom: 12px; }
+  body[data-view=marks] .filters > :not(.keep), body[data-view=marks] #grps, body[data-view=marks] .links { display: none; }
+  .acts { display: flex; gap: 6px; margin-top: 6px; }
+  .acts button, #clear, #more { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); cursor: pointer; }
+  .acts button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  #clear { margin-left: 8px; }
+  #more { display: block; margin: 14px auto 0; font-size: 14px; padding: 8px 18px; }
+  #more[hidden], #clear[hidden] { display: none; }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  tr.applied td { opacity: .75; }
+  summary { cursor: pointer; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
+  @media (max-height: 900px) { header { position: static; } }  /* laptops: don't let the filters cover the list */
   @media (max-width: 700px) {
+    #view { display: flex; }
+    #view button { flex: 1 1 auto; font-size: 13px; padding: 7px 4px; }
+    #grps span { flex: none; }
     header { position: static; padding: 12px 14px; }
     main { padding: 10px 14px 30px; }
     .filters label { flex: 1 1 140px; }
@@ -75,7 +91,11 @@ document.documentElement.dataset.theme = new URLSearchParams(location.search).ge
 <header>
   <button id="theme" type="button"></button>
   <h1>Jobs in Canada <span class="muted" id="asof"></span> <a id="careers" href="careers.html">Company careers pages by sector →</a></h1>
+  <span class="seg" id="view"></span>
   <div class="filters">
+    <label class="keep">Keyword
+      <input type="search" id="q" placeholder="title, company or city">
+    </label>
     <label>Province
       <select id="prov"></select>
     </label>
@@ -95,14 +115,18 @@ document.documentElement.dataset.theme = new URLSearchParams(location.search).ge
         <option value="intern">Internships &amp; co-ops</option>
       </select>
     </label>
-    <label>Keyword
-      <input type="search" id="q" placeholder="title or company">
+    <label>Sort by
+      <select id="sort">
+        <option value="new">Newest first</option>
+        <option value="pay">Highest pay first</option>
+        <option value="company">Company A to Z</option>
+      </select>
     </label>
     <label class="check"><input type="checkbox" id="fin"> Finance &amp; accounting roles only</label>
     <label class="check"><input type="checkbox" id="onlynew"> New since last run</label>
   </div>
   <div class="chips" id="grps"></div>
-  <div class="count" id="count"></div>
+  <div class="count"><span id="count" aria-live="polite"></span><button type="button" id="clear">Clear filters</button></div>
 </header>
 <main>
   <div class="links" id="skipped"></div>
@@ -111,6 +135,7 @@ document.documentElement.dataset.theme = new URLSearchParams(location.search).ge
     <thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Salary (CAD)</th><th>Posted</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
+  <button type="button" id="more"></button>
 </main>
 <script>
 const DATA = /*DATA*/null;
@@ -118,8 +143,26 @@ const LEVEL_TAG = { entry: "first-year", maybe: "possibly first-year", intern: "
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const daysAgo = iso => iso ? Math.max(0, Math.round((Date.parse(DATA.today) - Date.parse(iso)) / 864e5)) : null;
-const saved = JSON.parse(localStorage.getItem("jobFilters") || "{}");
-const state = Object.assign({ prov: "", city: "", age: 30, q: "", fin: false, onlynew: false, lvl: "", grps: [] }, saved);
+const NONE = { prov: "", city: "", age: 30, q: "", fin: false, onlynew: false, lvl: "", grps: [], sort: "new" };
+const state = Object.assign({}, NONE, JSON.parse(localStorage.getItem("jobFilters") || '{"fin":true}'));  // first visit: finance jobs only
+const PAGE = 50;
+let view = "all", limit = PAGE, lastKey = "";
+
+// Saved / applied / hidden jobs, kept in this browser. Details are stored too, so a job stays in the list after it closes.
+const getMarks = () => JSON.parse(localStorage.getItem("jobMarks") || "{}");
+function mark(url, status) {
+  const m = getMarks();
+  if (m[url] && m[url].status === status) delete m[url];
+  else {
+    const j = byUrl.get(url) || (m[url] || {}).job;
+    if (!j) return;
+    const { title, company, location, cities, provinces, groups, posted, posted_label, undated, level, level_reason, salary } = j;
+    m[url] = { status, on: new Date().toLocaleDateString("en-CA"), job: { url, title, company, location, cities, provinces, groups, posted, posted_label, undated, level, level_reason, salary } };
+  }
+  localStorage.setItem("jobMarks", JSON.stringify(m));
+  render();
+}
+const byUrl = new Map(DATA.jobs.map(j => [j.url, j]));
 if (state.grp) state.grps = [state.grp];  // filter saved by the older single-choice menu
 delete state.grp;
 const RENAMED = { "Accounting & audit": "Accounting, audit & tax", "Accounting & similar": "Accounting, audit & tax", "Credit & lending": "Credit, lending & underwriting",
@@ -135,9 +178,9 @@ $("theme").onclick = () => {
 showTheme();
 $("asof").textContent = "· updated " + DATA.today;
 const linkList = (label, items) => items.length
-  ? `<b>${label}</b> ` + items.map(i => `<a href="${esc(i.url)}" target="_blank">${esc(i.name)}</a>`).join(" · ") : "";
-$("skipped").innerHTML = linkList("Couldn't check today (open them yourself):", DATA.skipped);
-$("manual").innerHTML = linkList("Also check (can't be searched automatically):", DATA.manual);
+  ? `<details><summary><b>${label}</b> (${items.length})</summary>` + items.map(i => `<a href="${esc(i.url)}" target="_blank">${esc(i.name)}</a>`).join(" · ") + "</details>" : "";
+$("skipped").innerHTML = linkList("Companies that couldn't be checked today", DATA.skipped);
+$("manual").innerHTML = linkList("More places to look", DATA.manual);
 
 function options(sel, values, current, allLabel) {
   sel.innerHTML = `<option value="">${allLabel}</option>` +
@@ -159,10 +202,24 @@ function pay(s) {
   return `<i>≈ ${range}</i><div class="muted">estimate: ${why}</div>`;
 }
 
+function where(j) {
+  if (!j.cities.length) return esc(j.location || j.provinces.join(", "));
+  const c = j.cities.includes(state.city) ? [state.city, ...j.cities.filter(x => x !== state.city)] : j.cities;
+  return esc(c.slice(0, 3).join(", ")) + (c.length > 3 ? ` <span class="muted">+ ${c.length - 3} more</span>` : "") + `<div class="muted">${esc(j.provinces.slice(0, 3).join(", "))}${j.provinces.length > 3 ? "…" : ""}</div>`;
+}
+const yearly = j => !j.salary ? -1 : (j.salary.low + j.salary.high) / 2 * (j.salary.unit === "hour" ? 2080 : 1);
+const SORTS = { pay: (a, b) => yearly(b) - yearly(a), company: (a, b) => a.company.localeCompare(b.company) };  // newest is already the order of DATA.jobs
+
 function render() {
+  const marks = getMarks(), is = s => Object.values(marks).filter(m => m.status === s).length;
+  document.body.dataset.view = view === "all" ? "all" : "marks";
+  $("view").innerHTML = [["all", "All jobs"], ["saved", `★ Saved (${is("saved")})`], ["applied", `✓ Applied (${is("applied")})`], ["hidden", `Hidden (${is("hidden")})`]]
+    .map(([v, name]) => `<button type="button" data-v="${v}" aria-pressed="${v === view}" class="${v === view ? "on" : ""}">${name}</button>`).join("");
   localStorage.setItem("jobFilters", JSON.stringify(state));
-  const q = state.q.trim().toLowerCase();
+  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hasWords = j => { const s = (j.title + " " + j.company + " " + j.location + " " + j.cities.join(" ")).toLowerCase(); return words.every(w => s.includes(w)); };
   const pre = DATA.jobs.filter(j => {
+    if ((marks[j.url] || {}).status === "hidden") return false;
     const d = daysAgo(j.posted);
     if (d !== null && d > state.age) return false;
     if (d === null && state.age < 183) return false;
@@ -171,8 +228,7 @@ function render() {
     if (state.lvl === "firstmaybe" && !["entry", "maybe"].includes(j.level)) return false;
     if (state.lvl === "intern" && j.level !== "intern") return false;
     if (state.onlynew && !j.new) return false;
-    if (q && !(j.title + " " + j.company).toLowerCase().includes(q)) return false;
-    return true;
+    return hasWords(j);
   });
   const inGrps = j => !state.grps.length || (j.groups || []).some(g => state.grps.includes(g));
   const base = pre.filter(inGrps);
@@ -181,29 +237,45 @@ function render() {
   const inProv = state.prov ? base.filter(j => j.provinces.includes(state.prov)) : base;
   options($("city"), countBy(inProv, "cities"), state.city, "All cities");
   state.city = $("city").value;
-  const shown = state.city ? inProv.filter(j => j.cities.includes(state.city)) : inProv;
+  let shown = state.city ? inProv.filter(j => j.cities.includes(state.city)) : inProv;
+  if (view !== "all") shown = Object.values(marks).filter(m => m.status === view).sort((a, b) => b.on.localeCompare(a.on)).map(m => m.job).filter(hasWords);
+  else if (SORTS[state.sort]) shown = [...shown].sort(SORTS[state.sort]);
+  const key = JSON.stringify([state, view]);  // a changed filter starts again from the top of the list
+  if (key !== lastKey) { limit = PAGE; lastKey = key; }
 
   for (const b of $("age").children) b.classList.toggle("on", +b.dataset.d === state.age);
   const here = pre.filter(j => (!state.prov || j.provinces.includes(state.prov)) && (!state.city || j.cities.includes(state.city)));
-  $("grps").innerHTML = 'Role type (pick one or more): ' + `<button data-g="" aria-pressed="${!state.grps.length}" class="${state.grps.length ? "" : "on"}">All</button>` +
+  $("grps").innerHTML = '<span>Role type:</span> ' + `<button data-g="" aria-pressed="${!state.grps.length}" class="${state.grps.length ? "" : "on"}">All</button>` +
     (DATA.groups || []).map(g => { const on = state.grps.includes(g); return `<button data-g="${esc(g)}" aria-pressed="${on}" class="${on ? "on" : ""}">${esc(g)} (${here.filter(j => (j.groups || []).includes(g)).length})</button>`; }).join("");
-  $("lvl").value = state.lvl; $("q").value = state.q; $("fin").checked = state.fin; $("onlynew").checked = state.onlynew;
+  $("lvl").value = state.lvl; $("q").value = state.q; $("fin").checked = state.fin; $("onlynew").checked = state.onlynew; $("sort").value = state.sort;
+  $("clear").hidden = view !== "all" || Object.keys(NONE).every(k => k === "sort" || JSON.stringify(state[k]) === JSON.stringify(NONE[k]));
 
   const week = shown.filter(j => !j.undated && daysAgo(j.posted) !== null && daysAgo(j.posted) <= 7).length;
-  $("count").innerHTML = `<b>${shown.length}</b> jobs shown · ${week} posted in the last 7 days (green) · ${DATA.jobs.length} collected in total`;
-  $("rows").innerHTML = shown.length ? shown.map(j => {
+  $("count").innerHTML = view === "all"
+    ? `<b>${shown.length.toLocaleString("en-CA")}</b> jobs match · ${week.toLocaleString("en-CA")} posted in the last 7 days (green) · ${DATA.jobs.length.toLocaleString("en-CA")} collected in total`
+    : `<b>${shown.length}</b> ${view} job${shown.length === 1 ? "" : "s"} · kept in this browser only`;
+  $("more").hidden = shown.length <= limit;
+  $("more").textContent = `Show more (${(shown.length - limit).toLocaleString("en-CA")} left)`;
+  $("rows").innerHTML = shown.length ? shown.slice(0, limit).map(j => {
+    const m = marks[j.url], act = (s, on, off) => { const yes = m && m.status === s; return `<button type="button" data-act="${s}" data-url="${esc(j.url)}" aria-pressed="${!!yes}" class="${yes ? "on" : ""}" aria-label="${yes ? on : off}: ${esc(j.title)}">${yes ? on : off}</button>`; };
+    const gone = view !== "all" && !byUrl.has(j.url);
     const d = daysAgo(j.posted);
     const when = j.posted_label || (d === null ? "unknown" : d === 0 ? "today" : d === 1 ? "yesterday" : d + " days ago");
-    const where = [j.cities.join(", "), j.provinces.join(", ")].filter(Boolean).join(" · ");
-    return `<tr class="${!j.undated && d !== null && d <= 7 ? "week" : ""}">
-      <td><a href="${esc(j.url)}" target="_blank">${esc(j.title)}</a>${j.new ? '<span class="tag new">NEW</span>' : ""}${(j.groups && j.groups.length ? j.groups : j.finance ? ["finance"] : []).map(g => `<span class="tag fin">${esc(g)}</span>`).join("")}${LEVEL_TAG[j.level] ? `<span class="tag ${j.level}" title="${esc(j.level_reason)}">${LEVEL_TAG[j.level]}</span>` : ""}</td>
+    return `<tr class="${!j.undated && d !== null && d <= 7 ? "week" : ""}${m && m.status === "applied" ? " applied" : ""}">
+      <td><a href="${esc(j.url)}" target="_blank">${esc(j.title)}</a>${j.new ? '<span class="tag new">NEW</span>' : ""}${(j.groups && j.groups.length ? j.groups : j.finance ? ["finance"] : []).map(g => `<span class="tag fin">${esc(g)}</span>`).join("")}${LEVEL_TAG[j.level] ? `<span class="tag ${j.level}" title="${esc(j.level_reason)}">${LEVEL_TAG[j.level]}</span>` : ""}${gone ? '<div class="muted">not in the latest search; it may have closed</div>' : ""}
+        <div class="acts">${act("saved", "★ Saved", "☆ Save")}${act("applied", "✓ Applied", "Applied")}${act("hidden", "Unhide", "Hide")}</div></td>
       <td>${esc(j.company)}</td>
-      <td>${esc(where)}<div class="muted">${esc(j.location)}</div></td>
+      <td title="${esc(j.location)}">${where(j)}</td>
       <td>${pay(j.salary)}</td>
-      <td>${esc(when)}<div class="muted">${esc(j.posted || "")}</div></td></tr>`;
-  }).join("") : `<tr><td colspan="5" class="empty">No jobs match these filters.</td></tr>`;
+      <td>${esc(when)}<div class="muted">${esc(j.posted || "")}</div>${m && view !== "all" ? `<div class="muted">${m.status} ${m.on}</div>` : ""}</td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">${view === "all" ? "No jobs match. Try Clear filters, or a longer Posted within." : view === "saved" ? "Nothing saved yet. Click ☆ Save on a job to keep it here." : view === "applied" ? "Nothing here yet. Click Applied on a job after you apply." : "No hidden jobs."}</td></tr>`;
 }
 
+$("view").onclick = e => { if (e.target.dataset.v) { view = e.target.dataset.v; render(); } };
+$("rows").addEventListener("click", e => { if (e.target.dataset.act) mark(e.target.dataset.url, e.target.dataset.act); });
+$("more").onclick = () => { limit += PAGE; render(); };
+$("clear").onclick = () => { Object.assign(state, NONE, { grps: [], sort: state.sort }); render(); };
+$("sort").onchange = e => { state.sort = e.target.value; render(); };
 $("prov").onchange = e => { state.prov = e.target.value; state.city = ""; render(); };
 $("city").onchange = e => { state.city = e.target.value; render(); };
 $("age").onclick = e => { if (e.target.dataset.d) { state.age = +e.target.dataset.d; render(); } };
