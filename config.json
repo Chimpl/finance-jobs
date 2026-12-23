@@ -1,0 +1,1112 @@
+{
+  "max_age_days": 183,
+  "exclude_title_words": [
+    "engineer",
+    "developer",
+    "director",
+    "directeur",
+    "directrice",
+    "vp$",
+    "vice president",
+    "vice-president",
+    "head of",
+    "chief",
+    "principal",
+    "senior",
+    "sr$",
+    "manager",
+    "gestionnaire",
+    "lead$",
+    "staff,",
+    "software",
+    "scientist",
+    "data science",
+    "machine learning",
+    "designer",
+    "design intern",
+    "ux$",
+    "counsel",
+    "architect",
+    "account executive",
+    "account development",
+    "sales development",
+    "solutions consultant",
+    "technical consultant",
+    "partner consultant",
+    "product marketing",
+    "marketing operations",
+    "security risk",
+    "control systems",
+    "document controller",
+    "vulnerability",
+    "supply chain"
+  ],
+  "companies": [
+    {
+      "name": "Enbridge",
+      "ats": "workday",
+      "token": "enbridge/wd3/Enbridge_Careers"
+    },
+    {
+      "name": "TC Energy",
+      "ats": "workday",
+      "token": "tcenergy/wd3/CAREER_SITE_TC"
+    },
+    {
+      "name": "Suncor",
+      "ats": "workday",
+      "token": "suncor/wd1/Suncor_External"
+    },
+    {
+      "name": "Cenovus",
+      "ats": "workday",
+      "token": "cenovus/wd3/careers"
+    },
+    {
+      "name": "BMO",
+      "ats": "workday",
+      "token": "bmo/wd3/External"
+    },
+    {
+      "name": "TD",
+      "ats": "workday",
+      "token": "td/wd3/TD_Bank_Careers"
+    },
+    {
+      "name": "CIBC",
+      "ats": "workday",
+      "token": "cibc/wd3/search"
+    },
+    {
+      "name": "Manulife",
+      "ats": "workday",
+      "token": "manulife/wd3/MFCJH_Jobs"
+    },
+    {
+      "name": "Sun Life",
+      "ats": "workday",
+      "token": "sunlife/wd3/Experienced-Jobs"
+    },
+    {
+      "name": "Wealthsimple",
+      "ats": "ashby",
+      "token": "wealthsimple"
+    },
+    {
+      "name": "Neo Financial",
+      "ats": "ashby",
+      "token": "neofinancial"
+    },
+    {
+      "name": "KOHO",
+      "ats": "ashby",
+      "token": "koho"
+    },
+    {
+      "name": "Float",
+      "ats": "ashby",
+      "token": "float"
+    },
+    {
+      "name": "Clearco",
+      "ats": "ashby",
+      "token": "clearco"
+    },
+    {
+      "name": "Benevity",
+      "ats": "ashby",
+      "token": "benevity"
+    },
+    {
+      "name": "Questrade",
+      "ats": "greenhouse",
+      "token": "questrade"
+    },
+    {
+      "name": "Versapay",
+      "ats": "lever",
+      "token": "versapay"
+    },
+    {
+      "name": "Stripe",
+      "ats": "greenhouse",
+      "token": "stripe"
+    },
+    {
+      "name": "Robinhood",
+      "ats": "greenhouse",
+      "token": "robinhood"
+    },
+    {
+      "name": "Brex",
+      "ats": "greenhouse",
+      "token": "brex"
+    },
+    {
+      "name": "Affirm",
+      "ats": "greenhouse",
+      "token": "affirm"
+    },
+    {
+      "name": "Carta",
+      "ats": "greenhouse",
+      "token": "carta"
+    },
+    {
+      "name": "Coinbase",
+      "ats": "greenhouse",
+      "token": "coinbase"
+    },
+    {
+      "name": "Ramp",
+      "ats": "ashby",
+      "token": "ramp"
+    },
+    {
+      "name": "Plaid",
+      "ats": "ashby",
+      "token": "plaid"
+    },
+    {
+      "name": "EQ Bank",
+      "ats": "lever",
+      "token": "eqbank"
+    },
+    {
+      "name": "Goldman Sachs",
+      "ats": "oracle",
+      "token": "hdpc.fa.us2.oraclecloud.com/LateralHiring"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "ats": "oracle",
+      "token": "jpmc.fa.oraclecloud.com/CX_1001"
+    },
+    {
+      "name": "ATCO",
+      "ats": "oracle",
+      "token": "eezy.fa.ca2.oraclecloud.com/CX"
+    },
+    {
+      "name": "Keyera",
+      "ats": "workday",
+      "token": "keyera/wd10/Keyera_Careers"
+    },
+    {
+      "name": "AltaGas",
+      "ats": "workday",
+      "token": "wgl/wd5/AltaGas"
+    },
+    {
+      "name": "Job Bank (Alberta, all employers)",
+      "ats": "jobbank",
+      "token": "AB"
+    },
+    {
+      "name": "DRW",
+      "ats": "greenhouse",
+      "token": "drweng"
+    },
+    {
+      "name": "Point72",
+      "ats": "greenhouse",
+      "token": "point72"
+    },
+    {
+      "name": "Squarepoint",
+      "ats": "greenhouse",
+      "token": "squarepointcapital"
+    },
+    {
+      "name": "Geotab",
+      "ats": "greenhouse",
+      "token": "geotab"
+    },
+    {
+      "name": "D2L",
+      "ats": "greenhouse",
+      "token": "d2l"
+    },
+    {
+      "name": "Instacart",
+      "ats": "greenhouse",
+      "token": "instacart"
+    },
+    {
+      "name": "Databricks",
+      "ats": "greenhouse",
+      "token": "databricks"
+    },
+    {
+      "name": "Okta",
+      "ats": "greenhouse",
+      "token": "okta"
+    },
+    {
+      "name": "StackAdapt",
+      "ats": "greenhouse",
+      "token": "stackadapt"
+    },
+    {
+      "name": "MongoDB",
+      "ats": "greenhouse",
+      "token": "mongodb"
+    },
+    {
+      "name": "Block",
+      "ats": "greenhouse",
+      "token": "block"
+    },
+    {
+      "name": "Lyft",
+      "ats": "greenhouse",
+      "token": "lyft"
+    },
+    {
+      "name": "Pinterest",
+      "ats": "greenhouse",
+      "token": "pinterest"
+    },
+    {
+      "name": "Samsara",
+      "ats": "greenhouse",
+      "token": "samsara"
+    },
+    {
+      "name": "FanDuel",
+      "ats": "greenhouse",
+      "token": "fanduel"
+    },
+    {
+      "name": "Airbnb",
+      "ats": "greenhouse",
+      "token": "airbnb"
+    },
+    {
+      "name": "Faire",
+      "ats": "greenhouse",
+      "token": "faire"
+    },
+    {
+      "name": "Hootsuite",
+      "ats": "greenhouse",
+      "token": "hootsuite"
+    },
+    {
+      "name": "DoorDash",
+      "ats": "greenhouse",
+      "token": "doordashcanada"
+    },
+    {
+      "name": "PointClickCare",
+      "ats": "lever",
+      "token": "pointclickcare"
+    },
+    {
+      "name": "Newton",
+      "ats": "lever",
+      "token": "newton"
+    },
+    {
+      "name": "Veeva",
+      "ats": "lever",
+      "token": "veeva"
+    },
+    {
+      "name": "Cohere",
+      "ats": "ashby",
+      "token": "cohere"
+    },
+    {
+      "name": "1Password",
+      "ats": "ashby",
+      "token": "1password"
+    },
+    {
+      "name": "Jobber",
+      "ats": "ashby",
+      "token": "jobber"
+    },
+    {
+      "name": "Hopper",
+      "ats": "ashby",
+      "token": "hopper"
+    },
+    {
+      "name": "Venn",
+      "ats": "ashby",
+      "token": "venn"
+    },
+    {
+      "name": "Pembina",
+      "ats": "successfactors",
+      "token": "careers.pembina.com"
+    },
+    {
+      "name": "ARC Resources",
+      "ats": "successfactors",
+      "token": "careers.arcresources.com"
+    },
+    {
+      "name": "Gibson Energy",
+      "ats": "successfactors",
+      "token": "careers.gibsonenergy.com"
+    },
+    {
+      "name": "Inter Pipeline",
+      "ats": "successfactors",
+      "token": "careers.interpipeline.com"
+    },
+    {
+      "name": "Trans Mountain",
+      "ats": "successfactors",
+      "token": "careers.transmountain.com"
+    },
+    {
+      "name": "NOVA Chemicals",
+      "ats": "successfactors",
+      "token": "jobs.novachem.com"
+    },
+    {
+      "name": "TransAlta",
+      "ats": "successfactors",
+      "token": "jobs.transalta.com"
+    },
+    {
+      "name": "Scotiabank",
+      "ats": "successfactors",
+      "token": "jobs.scotiabank.com/AB,Toronto"
+    },
+    {
+      "name": "Canada Life",
+      "ats": "successfactors",
+      "token": "jobs.canadalife.com"
+    },
+    {
+      "name": "Government of Alberta",
+      "ats": "successfactors",
+      "token": "jobpostings.alberta.ca"
+    },
+    {
+      "name": "Bank of Canada",
+      "ats": "successfactors",
+      "token": "careers.bankofcanada.ca"
+    },
+    {
+      "name": "ATB Financial",
+      "ats": "eightfold",
+      "token": "careers.atb.com/atb.com"
+    },
+    {
+      "name": "EDC",
+      "ats": "workable",
+      "token": "export-development-canada"
+    },
+    {
+      "name": "Canadian Natural",
+      "ats": "oracle",
+      "token": "ehaa.fa.ca2.oraclecloud.com/CNRL-Professional"
+    },
+    {
+      "name": "Calgary Co-op",
+      "ats": "oracle",
+      "token": "fa-etus-saasfaprod1.fa.ocs.oraclecloud.com/CX_2004"
+    },
+    {
+      "name": "Ovintiv",
+      "ats": "workday",
+      "token": "ovintiv/wd3/ovintivcareers"
+    },
+    {
+      "name": "Whitecap",
+      "ats": "workday",
+      "token": "wcap/wd10/Whitecap_Careers"
+    },
+    {
+      "name": "South Bow",
+      "ats": "workday",
+      "token": "southbow/wd10/SouthBow"
+    },
+    {
+      "name": "Plains Midstream",
+      "ats": "workday",
+      "token": "plains/wd1/plains"
+    },
+    {
+      "name": "Vermilion",
+      "ats": "workday",
+      "token": "vermilionenergy/wd10/VEI_EXTERNAL"
+    },
+    {
+      "name": "Capital Power",
+      "ats": "workday",
+      "token": "capitalpower/wd10/External"
+    },
+    {
+      "name": "ENMAX",
+      "ats": "workday",
+      "token": "enmax/wd3/ENMAXCareers"
+    },
+    {
+      "name": "BDC",
+      "ats": "workday",
+      "token": "bdc/wd10/BDC_Careers"
+    },
+    {
+      "name": "Farm Credit Canada",
+      "ats": "workday",
+      "token": "fccfac/wd3/careers-carrieres"
+    },
+    {
+      "name": "AIMCo",
+      "ats": "workday",
+      "token": "aimco/wd10/AIMCoCareers"
+    },
+    {
+      "name": "Intact",
+      "ats": "workday",
+      "token": "intactfc/wd3/intactfc"
+    },
+    {
+      "name": "RBC",
+      "ats": "phenom",
+      "token": "jobs.rbc.com/ca/en"
+    },
+    {
+      "name": "OMERS",
+      "ats": "phenom",
+      "token": "careers.omers.com"
+    },
+    {
+      "name": "Deloitte",
+      "ats": "deloitte_feed",
+      "token": "careers.deloitte.ca"
+    },
+    {
+      "name": "National Bank",
+      "ats": "avature",
+      "token": "emplois.bnc.ca/en_CA/careers"
+    },
+    {
+      "name": "EY",
+      "ats": "successfactors",
+      "token": "careers.ey.com:ey/Calgary,Toronto"
+    },
+    {
+      "name": "PCL",
+      "ats": "successfactors",
+      "token": "careers.pcl.com/Calgary,Edmonton"
+    },
+    {
+      "name": "Enerflex",
+      "ats": "successfactors",
+      "token": "jobs.enerflex.com/Calgary"
+    },
+    {
+      "name": "Telus",
+      "ats": "successfactors",
+      "token": "careers.telus.com/Calgary,Edmonton,Toronto"
+    },
+    {
+      "name": "Definity",
+      "ats": "oracle",
+      "token": "hdks.fa.ca2.oraclecloud.com/Careers-Definity"
+    },
+    {
+      "name": "Strathcona Resources",
+      "ats": "workday",
+      "token": "strathconaresources/wd10/Careers"
+    },
+    {
+      "name": "TMX Group",
+      "ats": "workday",
+      "token": "tmx/wd3/TMX_Careers"
+    },
+    {
+      "name": "WCB Alberta",
+      "ats": "workday",
+      "token": "wcbalberta/wd10/wcbalbertacareers"
+    },
+    {
+      "name": "Ontario Teachers' Pension Plan",
+      "ats": "workday",
+      "token": "otppb/wd3/OntarioTeachers_Careers"
+    },
+    {
+      "name": "Trafigura",
+      "ats": "workday",
+      "token": "trafigura/wd3/TrafiguraCareerSite"
+    }
+  ],
+  "_careers_note": "Companies on careers.html, by sector. An empty link means the finder already knows the address.",
+  "career_sectors": {
+    "Energy & pipelines": {
+      "Enbridge": "",
+      "TC Energy": "",
+      "Suncor": "",
+      "Cenovus": "",
+      "Keyera": "",
+      "AltaGas": "",
+      "Pembina": "https://www.pembina.com/careers",
+      "Canadian Natural": "https://www.cnrl.com/careers/careers-with-canadian-natural/",
+      "Imperial Oil": "https://www.imperialoil.ca/careers",
+      "Ovintiv": "https://www.ovintiv.com/careers/",
+      "ARC Resources": "https://www.arcresources.com/join-our-team/",
+      "Tourmaline": "https://www.tourmalineoil.com/careers",
+      "Whitecap": "https://www.wcap.ca/careers",
+      "Gibson Energy": "https://www.gibsonenergy.com/careers/",
+      "Inter Pipeline": "https://interpipeline.com/careers/",
+      "South Bow": "https://www.southbow.com/careers-at-south-bow/",
+      "Trans Mountain": "https://careers.transmountain.com/",
+      "Plains Midstream": "https://www.plains.com/careers/",
+      "Shell Canada": "https://www.shell.ca/en_ca/careers.html",
+      "ConocoPhillips": "https://careers.conocophillips.com/",
+      "NOVA Chemicals": "https://jobs.novachem.com/",
+      "Baytex": "https://www.baytexenergy.com/careers/opportunities/",
+      "Paramount Resources": "https://www.paramountres.com/career/current-opportunities/",
+      "Strathcona Resources": "https://www.strathconaresources.com/careers/",
+      "Vermilion": "https://www.vermilionenergy.com/careers/",
+      "Enerflex": "https://jobs.enerflex.com/search/",
+      "SECURE": "https://secure.ca/careers"
+    },
+    "Power & utilities": {
+      "ATCO": "",
+      "TransAlta": "https://transalta.com/careers",
+      "Capital Power": "https://www.capitalpower.com/careers/",
+      "ENMAX": "https://www.enmax.com/careers",
+      "AESO": "https://www.aeso.ca/aeso/work-with-us/"
+    },
+    "Banks & lenders": {
+      "BMO": "",
+      "TD": "",
+      "CIBC": "",
+      "EQ Bank": "",
+      "RBC": "https://jobs.rbc.com/ca/en",
+      "Scotiabank": "https://jobs.scotiabank.com/",
+      "National Bank": "https://emplois.bnc.ca/en_CA/careers",
+      "ATB Financial": "https://www.atb.com/company/careers/",
+      "Servus Credit Union": "https://servus.ca/about/our-story/careers",
+      "BDC": "https://www.bdc.ca/en/careers",
+      "EDC": "https://www.edc.ca/en/about-us/careers.html",
+      "Farm Credit Canada": "https://www.fcc-fac.ca/en/about-fcc/careers",
+      "Desjardins": "https://www.desjardins.com/en/careers.html"
+    },
+    "Investments & trading": {
+      "Goldman Sachs": "",
+      "JPMorgan Chase": "",
+      "DRW": "",
+      "Point72": "",
+      "Squarepoint": "",
+      "AIMCo": "https://www.aimco.ca/careers",
+      "Mawer": "https://www.mawer.com/careers",
+      "Brookfield": "https://www.brookfield.com/careers/life-at-brookfield",
+      "OMERS": "https://careers.omers.com/",
+      "Ontario Teachers' Pension Plan": "",
+      "TMX Group": "",
+      "Trafigura": ""
+    },
+    "Accounting & consulting firms": {
+      "Deloitte": "https://careers.deloitte.ca/",
+      "PwC": "https://jobs-ca.pwc.com/ca/en",
+      "EY": "https://www.ey.com/en_ca/careers",
+      "KPMG": "https://kpmg.com/ca/en/careers.html",
+      "MNP": "https://www.mnp.ca/en/careers",
+      "BDO": "https://www.bdo.ca/en-ca/careers/",
+      "Doane Grant Thornton": "https://www.doanegrantthornton.ca/careers/",
+      "RSM Canada": "https://www.rsmcanada.com/careers"
+    },
+    "Insurance": {
+      "Manulife": "",
+      "Sun Life": "",
+      "Canada Life": "https://jobs.canadalife.com/",
+      "Intact": "https://careers.intactfc.com/",
+      "Definity": "https://careers.definityfinancial.com/",
+      "Co-operators": "https://www.cooperators.ca/en/about-us/careers"
+    },
+    "Fintech & payments": {
+      "Wealthsimple": "",
+      "Neo Financial": "",
+      "KOHO": "",
+      "Float": "",
+      "Clearco": "",
+      "Questrade": "",
+      "Versapay": "",
+      "Stripe": "",
+      "Robinhood": "",
+      "Brex": "",
+      "Affirm": "",
+      "Carta": "",
+      "Coinbase": "",
+      "Ramp": "",
+      "Plaid": "",
+      "Block": "",
+      "Newton": "",
+      "Venn": ""
+    },
+    "Tech & software": {
+      "Benevity": "",
+      "Geotab": "",
+      "D2L": "",
+      "Databricks": "",
+      "Okta": "",
+      "StackAdapt": "",
+      "MongoDB": "",
+      "Pinterest": "",
+      "Samsara": "",
+      "Hootsuite": "",
+      "PointClickCare": "",
+      "Cohere": "",
+      "1Password": "",
+      "Jobber": "",
+      "Veeva": "https://careers.veeva.com/job-search-results/"
+    },
+    "Construction & telecom": {
+      "PCL": "https://www.pcl.com/ca/en/careers",
+      "Telus": ""
+    },
+    "Travel, retail & consumer apps": {
+      "Instacart": "",
+      "Lyft": "",
+      "FanDuel": "",
+      "Airbnb": "",
+      "Faire": "",
+      "DoorDash": "",
+      "Hopper": "",
+      "WestJet": "https://www.westjet.com/en-ca/careers",
+      "Calgary Co-op": "https://www.calgarycoop.com/careers/"
+    },
+    "Rail & agriculture": {
+      "CPKC": "https://www.cpkcr.com/en/careers",
+      "Nutrien": "https://www.nutrien.com/careers"
+    },
+    "Government, health & education": {
+      "City of Calgary": "https://www.calgary.ca/careers.html",
+      "Government of Alberta": "https://jobpostings.alberta.ca/",
+      "Government of Canada": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?fromMenu=true&toggleLanguage=en",
+      "Canada Energy Regulator": "https://www.cer-rec.gc.ca/en/about/careers/",
+      "Bank of Canada": "https://careers.bankofcanada.ca/",
+      "Alberta Health Services": "https://careers.albertahealthservices.ca/",
+      "University of Calgary": "https://careers.ucalgary.ca/",
+      "Mount Royal University": "https://www.mtroyal.ca/EmploymentCareers/",
+      "WCB Alberta": ""
+    },
+    "Job boards (ready-made searches)": {
+      "Job Bank (Alberta, all employers)": "",
+      "Canada Job Bank (Calgary finance)": "https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=financial+analyst&locationstring=Calgary%2C+AB",
+      "Indeed (Calgary finance, last 7 days)": "https://ca.indeed.com/jobs?q=financial+analyst&l=Calgary%2C+AB&fromage=7",
+      "LinkedIn (Calgary finance, last week)": "https://www.linkedin.com/jobs/search/?keywords=financial%20analyst&location=Calgary%2C%20Alberta&f_TPR=r604800",
+      "Indeed: credit analyst, Calgary (7 days)": "https://ca.indeed.com/jobs?q=credit+analyst+OR+credit+adjudicator+OR+underwriter&l=Calgary%2C+AB&fromage=7",
+      "Indeed: energy trading/marketing, Calgary (7 days)": "https://ca.indeed.com/jobs?q=trader+OR+%22energy+marketing%22+OR+scheduler+OR+%22trade+support%22&l=Calgary%2C+AB&fromage=7",
+      "LinkedIn: credit analyst, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=credit%20analyst&location=Calgary%2C%20Alberta&f_TPR=r604800",
+      "LinkedIn: trading, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=trading%20analyst%20OR%20scheduler%20OR%20marketing%20analyst%20energy&location=Calgary%2C%20Alberta&f_TPR=r604800",
+      "Indeed: accounting, Calgary (7 days)": "https://ca.indeed.com/jobs?q=junior+accountant+OR+accounting+clerk+OR+accounts+payable+OR+staff+accountant&l=Calgary%2C+AB&fromage=7",
+      "LinkedIn: accounting, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=accountant%20OR%20%22accounting%20analyst%22%20OR%20%22accounts%20payable%22&location=Calgary%2C%20Alberta&f_TPR=r604800"
+    }
+  },
+  "check_by_hand": {
+    "Imperial Oil": "https://www.imperialoil.ca/careers",
+    "Servus Credit Union": "https://servus.ca/about/our-story/careers",
+    "Canada Job Bank (Calgary finance)": "https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=financial+analyst&locationstring=Calgary%2C+AB",
+    "Indeed (Calgary finance, last 7 days)": "https://ca.indeed.com/jobs?q=financial+analyst&l=Calgary%2C+AB&fromage=7",
+    "LinkedIn (Calgary finance, last week)": "https://www.linkedin.com/jobs/search/?keywords=financial%20analyst&location=Calgary%2C%20Alberta&f_TPR=r604800",
+    "Indeed: credit analyst, Calgary (7 days)": "https://ca.indeed.com/jobs?q=credit+analyst+OR+credit+adjudicator+OR+underwriter&l=Calgary%2C+AB&fromage=7",
+    "Indeed: energy trading/marketing, Calgary (7 days)": "https://ca.indeed.com/jobs?q=trader+OR+%22energy+marketing%22+OR+scheduler+OR+%22trade+support%22&l=Calgary%2C+AB&fromage=7",
+    "LinkedIn: credit analyst, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=credit%20analyst&location=Calgary%2C%20Alberta&f_TPR=r604800",
+    "LinkedIn: trading, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=trading%20analyst%20OR%20scheduler%20OR%20marketing%20analyst%20energy&location=Calgary%2C%20Alberta&f_TPR=r604800",
+    "Indeed: accounting, Calgary (7 days)": "https://ca.indeed.com/jobs?q=junior+accountant+OR+accounting+clerk+OR+accounts+payable+OR+staff+accountant&l=Calgary%2C+AB&fromage=7",
+    "LinkedIn: accounting, Calgary (week)": "https://www.linkedin.com/jobs/search/?keywords=accountant%20OR%20%22accounting%20analyst%22%20OR%20%22accounts%20payable%22&location=Calgary%2C%20Alberta&f_TPR=r604800",
+    "MNP": "https://www.mnp.ca/en/careers",
+    "Doane Grant Thornton": "https://www.doanegrantthornton.ca/careers/",
+    "CPKC": "https://www.cpkcr.com/en/careers"
+  },
+  "_note": "Collects ALL jobs in Canada posted in the last max_age_days. role_groups are the Role type buttons: a job goes under a button when its title has a word starting with one of the phrases ($ = whole word). Titles with an exclude_title_words phrase are never counted as finance.",
+  "workday_max_jobs_per_company": 200,
+  "role_groups": {
+    "Accounting, audit & tax": [
+      "accounting",
+      "accountant",
+      "accounts payable",
+      "accounts receivable",
+      "account payable",
+      "account receivable",
+      "audit",
+      "tax$",
+      "taxation",
+      "bookkeep",
+      "payroll",
+      "billing",
+      "invoic",
+      "general ledger",
+      "financial reporting",
+      "reconciliation",
+      "controller",
+      "controllership",
+      "cost analyst",
+      "cost control",
+      "month-end",
+      "assurance associate",
+      "assurance staff",
+      "cpa$",
+      "expense",
+      "comptab"
+    ],
+    "Financial analysis, FP&A & treasury": [
+      "financial analyst",
+      "finance",
+      "fp&a",
+      "financial planning",
+      "financial analysis",
+      "corporate finance",
+      "budget",
+      "forecast",
+      "planning analyst",
+      "treasury",
+      "cash management",
+      "pricing",
+      "revenue analyst",
+      "commercial analyst",
+      "cost engineer",
+      "analyste financi"
+    ],
+    "Credit, lending & underwriting": [
+      "credit",
+      "adjudicat",
+      "underwrit",
+      "lending",
+      "lender",
+      "loan",
+      "mortgage",
+      "collections",
+      "commercial banking",
+      "commercial account manager",
+      "small business advisor",
+      "leasing analyst"
+    ],
+    "Trading, energy & commodities": [
+      "trader",
+      "trading",
+      "commodit",
+      "natural gas",
+      "crude",
+      "ngl$",
+      "power marketing",
+      "energy marketing",
+      "gas marketing",
+      "marketing analyst, energy",
+      "scheduler",
+      "scheduling",
+      "gas scheduling",
+      "derivative",
+      "hedg",
+      "market risk",
+      "metals",
+      "fixed income",
+      "equities",
+      "foreign exchange",
+      "fx$",
+      "sales & trading",
+      "quantitative",
+      "quant$",
+      "origination"
+    ],
+    "Trade & banking operations": [
+      "middle office",
+      "back office",
+      "trade support",
+      "trade operations",
+      "settlement",
+      "account transfers",
+      "banking operations",
+      "securities",
+      "fund accounting",
+      "fund administration",
+      "fund operations",
+      "investment operations",
+      "operations analyst"
+    ],
+    "Investments & investment banking": [
+      "investment",
+      "portfolio",
+      "valuation",
+      "m&a",
+      "mergers",
+      "corporate development",
+      "private equity",
+      "equity research",
+      "wealth",
+      "asset management",
+      "capital markets",
+      "fund analyst"
+    ],
+    "Risk, fraud & compliance": [
+      "risk",
+      "fraud",
+      "compliance",
+      "aml$",
+      "anti-money",
+      "kyc$",
+      "financial crime",
+      "regulatory analyst"
+    ],
+    "Personal & business banking": [
+      "banker",
+      "teller",
+      "personal banking",
+      "business banking",
+      "financial services representative",
+      "financial advisor",
+      "banking advisor",
+      "banking associate",
+      "client service associate",
+      "branch"
+    ]
+  },
+  "hide_jobs": [
+    {
+      "company": "Neo Financial",
+      "title_contains": [
+        "sales representative",
+        "sales team lead",
+        "représentant des ventes"
+      ]
+    }
+  ],
+  "oracle_searches": [
+    "Calgary",
+    "Edmonton",
+    "Toronto",
+    "Canada"
+  ],
+  "jobbank_searches": [
+    "accounting",
+    "accountant",
+    "payroll",
+    "financial",
+    "analyst",
+    "credit"
+  ],
+  "jobbank_keep_days": 30,
+  "other_group": {
+    "name": "Other analyst & grad programs",
+    "words": [
+      "analyst",
+      "analyste",
+      "rotational",
+      "graduate program",
+      "graduate analyst",
+      "leadership program",
+      "new grad$"
+    ]
+  },
+  "_salary_note": "Estimates only show when a posting states no pay. Job Bank figures are hourly wages x 2,080 hours, low to median (2024-2025 data). 'rough' = taken from a search result; the page itself couldn't be opened. Checked 2026-12-22.",
+  "salary_references": [
+    {
+      "words": [
+        "finance intern",
+        "finance & accounting intern",
+        "finance student",
+        "finance co-op",
+        "accounting student",
+        "accounting co-op",
+        "accounting intern"
+      ],
+      "province": "Alberta",
+      "low": 21.05,
+      "high": 28.53,
+      "basis": "rough, Student, Finance at Alberta Energy Regulator, Calgary",
+      "source": "https://www.jobs.ca/job/4c34d174-6996-4c59-8a7e-35a85b3417d3",
+      "unit": "hour",
+      "intern": true
+    },
+    {
+      "words": [
+        "natural gas scheduling",
+        "natural gas scheduler",
+        "gas scheduler"
+      ],
+      "province": "Alberta",
+      "low": 80000,
+      "high": 100000,
+      "basis": "rough, Natural Gas Scheduler at Petronas, Calgary",
+      "source": "https://www.jobleads.com/ca/job/natural-gas-scheduler--calgary--e4cd05a3706d57ba72eccc35b6a01adc3"
+    },
+    {
+      "words": [
+        "natural gas trading"
+      ],
+      "province": "Alberta",
+      "low": 65000,
+      "high": 85000,
+      "basis": "rough, Natural Gas Marketing Analyst at Whitecap, Calgary (posting now closed)",
+      "source": ""
+    },
+    {
+      "words": [
+        "investment banking analyst"
+      ],
+      "province": "Alberta",
+      "low": 100000,
+      "high": 120000,
+      "basis": "rough, Investment Banking Analyst at BMO and on Indeed, Calgary",
+      "source": "https://ca.indeed.com/investment-banking-analyst-jobs"
+    },
+    {
+      "words": [
+        "production accountant",
+        "gas plant/production accountant"
+      ],
+      "province": "Alberta",
+      "low": 75000,
+      "high": 90000,
+      "basis": "rough, Production Accountant, Calgary recruiter posting (posting now closed)",
+      "source": ""
+    },
+    {
+      "words": [
+        "revenue accounting",
+        "revenue accountant"
+      ],
+      "province": "Alberta",
+      "low": 75525,
+      "high": 103085,
+      "basis": "Robert Half 2027 guide, Revenue Accountant, Calgary",
+      "source": "https://www.roberthalf.com/ca/en/job-details/revenue-accountant/calgary-ab"
+    },
+    {
+      "words": [
+        "accountant",
+        "crude oil accounting"
+      ],
+      "province": "Alberta",
+      "low": 63335,
+      "high": 84800,
+      "basis": "Robert Half 2027 guide, Accountant, Calgary",
+      "source": "https://www.roberthalf.com/ca/en/job-details/accountant/calgary-ab"
+    },
+    {
+      "words": [
+        "financial analyst",
+        "finance analyst",
+        "finance & planning advisor"
+      ],
+      "province": "Alberta",
+      "low": 73670,
+      "high": 95930,
+      "basis": "Robert Half 2027 guide, Financial Analyst, Calgary",
+      "source": "https://www.roberthalf.com/ca/en/job-details/financial-analyst/calgary-ab"
+    },
+    {
+      "words": [
+        "regulatory compliance advisor"
+      ],
+      "low": 90000,
+      "high": 120000,
+      "basis": "rough, Advisor, Regulatory at Inter Pipeline, Calgary (older posting)",
+      "source": "https://www.theladders.com/job/advisor-regulatory-interpipelineltd-calgary-ab_87177808"
+    },
+    {
+      "words": [
+        "business development analyst"
+      ],
+      "province": "Alberta",
+      "low": 66000,
+      "high": 121000,
+      "basis": "rough, Corporate Development Analyst on Monster, Calgary",
+      "source": "https://monster.ca/salary/q-corporate-development-analyst-l-calgary-ab"
+    },
+    {
+      "words": [
+        "mortgage underwriter",
+        "underwriter, mortgages"
+      ],
+      "province": "Nova Scotia",
+      "low": 51893,
+      "high": 70125,
+      "basis": "Robert Half 2027 guide, Mortgage Underwriter, Halifax",
+      "source": "https://www.roberthalf.com/ca/en/job-details/mortgage-underwriter/halifax-ns"
+    },
+    {
+      "words": [
+        "mortgage underwriter"
+      ],
+      "province": "Quebec",
+      "low": 56610,
+      "high": 76500,
+      "basis": "Robert Half 2027 guide, Mortgage Underwriter, Montreal",
+      "source": "https://www.roberthalf.com/ca/en/job-details/mortgage-underwriter/montreal-qc"
+    },
+    {
+      "words": [
+        "credit operations analyst",
+        "credit analyst"
+      ],
+      "province": "Ontario",
+      "low": 71280,
+      "high": 105840,
+      "basis": "Robert Half 2027 guide, Credit Analyst, Toronto",
+      "source": "https://www.roberthalf.com/ca/en/job-details/credit-analyst/toronto-on"
+    },
+    {
+      "words": [
+        "fraud analyst",
+        "fraud investigator"
+      ],
+      "province": "Ontario",
+      "low": 61560,
+      "high": 87750,
+      "basis": "Robert Half 2027 guide, Fraud Investigator, Toronto",
+      "source": "https://www.roberthalf.com/ca/en/job-details/fraud-investigator/toronto-on"
+    },
+    {
+      "words": [
+        "associate, commercial credit"
+      ],
+      "province": "Ontario",
+      "low": 81600,
+      "high": 115200,
+      "basis": "rough, Associate, Commercial National Accounts at TD, Toronto",
+      "source": "https://www.themuse.com/jobs/tdbank/associate-commercial-national-accounts-45bc2b"
+    },
+    {
+      "words": [
+        "property tax administrator"
+      ],
+      "province": "Ontario",
+      "low": 50000,
+      "high": 90000,
+      "basis": "rough, Property Tax & Document Specialist at MCAP, Toronto (two listings)",
+      "source": "https://ca.indeed.com/q-mcap-jobs.html"
+    },
+    {
+      "words": [
+        "payroll accountant"
+      ],
+      "province": "Quebec",
+      "low": 60435,
+      "high": 79305,
+      "basis": "Robert Half 2027 guide, Payroll Administrator, Montreal",
+      "source": "https://www.roberthalf.com/ca/en/job-details/payroll-administrator/montreal-qc"
+    },
+    {
+      "words": [
+        "finance data analyst",
+        "financial data analyst"
+      ],
+      "province": "Quebec",
+      "low": 64515,
+      "high": 93075,
+      "basis": "Robert Half 2027 guide, Financial Data Analyst, Montreal",
+      "source": "https://www.roberthalf.com/ca/en/job-details/financial-data-analyst/montreal-qc"
+    },
+    {
+      "words": [
+        "assistant controller"
+      ],
+      "province": "Quebec",
+      "low": 96900,
+      "high": 133620,
+      "basis": "Robert Half 2027 guide, Assistant Controller, Montreal",
+      "source": "https://www.roberthalf.com/ca/en/job-details/assistant-controller/montreal-qc"
+    }
+  ]
+}

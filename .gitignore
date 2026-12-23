@@ -1,0 +1,6 @@
+__pycache__/
+cache/
+site/
+results.*
+careers.html
+seen_jobs.json

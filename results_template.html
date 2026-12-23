@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs in Canada</title>
+<style>
+  :root { color-scheme: light; --line:#e3e3e3; --muted:#666; --accent:#0b57d0; --on-accent:#fff; --week:#eef8ee;
+    --bg:#fafafa; --panel:#fff; --text:#222; --head:#f4f4f4; --border:#ccc;
+    --new-bg:#fde68a; --new:#6b4e00; --fin-bg:#dbeafe; --fin:#1e3a8a; --entry-bg:#dcfce7; --entry:#14532d;
+    --maybe-bg:#f1f5f9; --maybe:#475569; --maybe-line:#94a3b8; --intern-bg:#f3e8ff; --intern:#581c87; }
+  :root[data-theme=dark] { color-scheme: dark; --line:#33373d; --muted:#a3a9b3; --accent:#8ab4f8; --on-accent:#10233f; --week:#1b2c20;
+    --bg:#15171a; --panel:#1e2125; --text:#e6e8eb; --head:#272b30; --border:#4a5059;
+    --new-bg:#5c4508; --new:#fde68a; --fin-bg:#1e3a66; --fin:#cfe1ff; --entry-bg:#14532d; --entry:#d1fae0;
+    --maybe-bg:#2a2f36; --maybe:#c4ccd8; --maybe-line:#64748b; --intern-bg:#4a2370; --intern:#ecdcff; }
+  #theme { float: right; font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); cursor: pointer; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: var(--text); background: var(--bg); }
+  header { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 24px; z-index: 2; }
+  h1 { font-size: 20px; margin: 0 0 10px; }
+  #careers { font-size: 14px; font-weight: 600; margin-left: 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+  .filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 4px; }
+  select, input[type=search] { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); }
+  input[type=search] { width: 220px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: var(--panel); padding: 6px 12px; cursor: pointer; color: var(--text); }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button.on { background: var(--accent); color: var(--on-accent); }
+  .check { flex-direction: row !important; align-items: center; font-size: 14px !important; color: var(--text) !important; padding-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .chips button { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); color: var(--text); padding: 4px 12px; cursor: pointer; }
+  .chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .count { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .count b { color: var(--text); }
+  main { padding: 12px 24px 40px; }
+  .links { font-size: 13px; color: var(--muted); margin: 6px 0; line-height: 1.7; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  th { background: var(--head); font-size: 12px; color: var(--muted); font-weight: 600; }
+  tr.week td { background: var(--week); }
+  a { color: var(--accent); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .new { background: var(--new-bg); color: var(--new); }
+  .fin { background: var(--fin-bg); color: var(--fin); }
+  .entry { background: var(--entry-bg); color: var(--entry); }
+  .maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px dashed var(--maybe-line); }
+  .intern { background: var(--intern-bg); color: var(--intern); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .empty { padding: 30px; text-align: center; color: var(--muted); }
+</style>
+<script>
+// Set before the page draws so dark mode doesn't flash white. First visit follows Windows/Firefox.
+document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("jobTheme") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</head>
+<body>
+<header>
+  <button id="theme" type="button"></button>
+  <h1>Jobs in Canada <span class="muted" id="asof"></span> <a id="careers" href="careers.html">Company careers pages by sector →</a></h1>
+  <div class="filters">
+    <label>Province
+      <select id="prov"></select>
+    </label>
+    <label>City
+      <select id="city"></select>
+    </label>
+    <label>Posted within
+      <span class="seg" id="age">
+        <button data-d="7">7 days</button><button data-d="14">14 days</button><button data-d="30">1 month</button><button data-d="183">6 months</button>
+      </span>
+    </label>
+    <label>Experience level
+      <select id="lvl">
+        <option value="">All levels</option>
+        <option value="first">First-year roles</option>
+        <option value="firstmaybe">First-year + possibly first-year</option>
+        <option value="intern">Internships &amp; co-ops</option>
+      </select>
+    </label>
+    <label>Keyword
+      <input type="search" id="q" placeholder="title or company">
+    </label>
+    <label class="check"><input type="checkbox" id="fin"> Finance &amp; accounting roles only</label>
+    <label class="check"><input type="checkbox" id="onlynew"> New since last run</label>
+  </div>
+  <div class="chips" id="grps"></div>
+  <div class="count" id="count"></div>
+</header>
+<main>
+  <div class="links" id="skipped"></div>
+  <div class="links" id="manual"></div>
+  <table>
+    <thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Salary (CAD)</th><th>Posted</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const LEVEL_TAG = { entry: "first-year", maybe: "possibly first-year", intern: "intern / co-op" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const daysAgo = iso => iso ? Math.max(0, Math.round((Date.parse(DATA.today) - Date.parse(iso)) / 864e5)) : null;
+const saved = JSON.parse(localStorage.getItem("jobFilters") || "{}");
+const state = Object.assign({ prov: "", city: "", age: 30, q: "", fin: false, onlynew: false, lvl: "", grps: [] }, saved);
+if (state.grp) state.grps = [state.grp];  // filter saved by the older single-choice menu
+delete state.grp;
+const RENAMED = { "Accounting & audit": "Accounting, audit & tax", "Accounting & similar": "Accounting, audit & tax", "Credit & lending": "Credit, lending & underwriting",
+  "Trading & markets": "Trading, energy & commodities", "Investment banking & investments": "Investments & investment banking",
+  "FP&A & corporate finance": "Financial analysis, FP&A & treasury", "Banking & advice": "Personal & business banking" };
+state.grps = state.grps.map(g => RENAMED[g] || g).filter(g => (DATA.groups || []).includes(g));
+
+const showTheme = () => { $("careers").href = "careers.html?theme=" + document.documentElement.dataset.theme; $("theme").textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light mode" : "☾ Dark mode"; };
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; localStorage.setItem("jobTheme", t); showTheme();
+};
+showTheme();
+$("asof").textContent = "· updated " + DATA.today;
+const linkList = (label, items) => items.length
+  ? `<b>${label}</b> ` + items.map(i => `<a href="${esc(i.url)}" target="_blank">${esc(i.name)}</a>`).join(" · ") : "";
+$("skipped").innerHTML = linkList("Couldn't check today (open them yourself):", DATA.skipped);
+$("manual").innerHTML = linkList("Also check (can't be searched automatically):", DATA.manual);
+
+function options(sel, values, current, allLabel) {
+  sel.innerHTML = `<option value="">${allLabel}</option>` +
+    values.map(v => `<option${v === current ? " selected" : ""}>${esc(v)}</option>`).join("");
+  if (!values.includes(current)) sel.value = "";
+}
+function countBy(list, key) {
+  const m = new Map();
+  for (const j of list) for (const v of j[key]) m.set(v, (m.get(v) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(e => e[0]);
+}
+
+function pay(s) {
+  if (!s) return '<span class="muted">not stated</span>';
+  const f = v => "$" + v.toLocaleString("en-CA", s.unit === "hour" ? { minimumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+  const range = f(s.low) + (s.high === s.low ? "" : "–" + f(s.high)) + (s.unit === "hour" ? "/hour" : "");
+  if (s.kind === "posted") return `${range}<div class="muted">from the posting${s.maybe_us ? ", probably US$" : ""}</div>`;
+  const why = s.source ? `<a href="${esc(s.source)}" target="_blank">${esc(s.basis)}</a>` : esc(s.basis);
+  return `<i>≈ ${range}</i><div class="muted">estimate: ${why}</div>`;
+}
+
+function render() {
+  localStorage.setItem("jobFilters", JSON.stringify(state));
+  const q = state.q.trim().toLowerCase();
+  const pre = DATA.jobs.filter(j => {
+    const d = daysAgo(j.posted);
+    if (d !== null && d > state.age) return false;
+    if (d === null && state.age < 183) return false;
+    if (state.fin && !j.finance) return false;
+    if (state.lvl === "first" && j.level !== "entry") return false;
+    if (state.lvl === "firstmaybe" && !["entry", "maybe"].includes(j.level)) return false;
+    if (state.lvl === "intern" && j.level !== "intern") return false;
+    if (state.onlynew && !j.new) return false;
+    if (q && !(j.title + " " + j.company).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const inGrps = j => !state.grps.length || (j.groups || []).some(g => state.grps.includes(g));
+  const base = pre.filter(inGrps);
+  options($("prov"), countBy(base, "provinces"), state.prov, "All provinces");
+  state.prov = $("prov").value;
+  const inProv = state.prov ? base.filter(j => j.provinces.includes(state.prov)) : base;
+  options($("city"), countBy(inProv, "cities"), state.city, "All cities");
+  state.city = $("city").value;
+  const shown = state.city ? inProv.filter(j => j.cities.includes(state.city)) : inProv;
+
+  for (const b of $("age").children) b.classList.toggle("on", +b.dataset.d === state.age);
+  const here = pre.filter(j => (!state.prov || j.provinces.includes(state.prov)) && (!state.city || j.cities.includes(state.city)));
+  $("grps").innerHTML = 'Role type (pick one or more): ' + `<button data-g="" aria-pressed="${!state.grps.length}" class="${state.grps.length ? "" : "on"}">All</button>` +
+    (DATA.groups || []).map(g => { const on = state.grps.includes(g); return `<button data-g="${esc(g)}" aria-pressed="${on}" class="${on ? "on" : ""}">${esc(g)} (${here.filter(j => (j.groups || []).includes(g)).length})</button>`; }).join("");
+  $("lvl").value = state.lvl; $("q").value = state.q; $("fin").checked = state.fin; $("onlynew").checked = state.onlynew;
+
+  const week = shown.filter(j => !j.undated && daysAgo(j.posted) !== null && daysAgo(j.posted) <= 7).length;
+  $("count").innerHTML = `<b>${shown.length}</b> jobs shown · ${week} posted in the last 7 days (green) · ${DATA.jobs.length} collected in total`;
+  $("rows").innerHTML = shown.length ? shown.map(j => {
+    const d = daysAgo(j.posted);
+    const when = j.posted_label || (d === null ? "unknown" : d === 0 ? "today" : d === 1 ? "yesterday" : d + " days ago");
+    const where = [j.cities.join(", "), j.provinces.join(", ")].filter(Boolean).join(" · ");
+    return `<tr class="${!j.undated && d !== null && d <= 7 ? "week" : ""}">
+      <td><a href="${esc(j.url)}" target="_blank">${esc(j.title)}</a>${j.new ? '<span class="tag new">NEW</span>' : ""}${(j.groups && j.groups.length ? j.groups : j.finance ? ["finance"] : []).map(g => `<span class="tag fin">${esc(g)}</span>`).join("")}${LEVEL_TAG[j.level] ? `<span class="tag ${j.level}" title="${esc(j.level_reason)}">${LEVEL_TAG[j.level]}</span>` : ""}</td>
+      <td>${esc(j.company)}</td>
+      <td>${esc(where)}<div class="muted">${esc(j.location)}</div></td>
+      <td>${pay(j.salary)}</td>
+      <td>${esc(when)}<div class="muted">${esc(j.posted || "")}</div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">No jobs match these filters.</td></tr>`;
+}
+
+$("prov").onchange = e => { state.prov = e.target.value; state.city = ""; render(); };
+$("city").onchange = e => { state.city = e.target.value; render(); };
+$("age").onclick = e => { if (e.target.dataset.d) { state.age = +e.target.dataset.d; render(); } };
+$("q").oninput = e => { state.q = e.target.value; render(); };
+$("grps").onclick = e => {
+  const g = e.target.dataset.g;
+  if (g === undefined) return;
+  state.grps = !g ? [] : state.grps.includes(g) ? state.grps.filter(x => x !== g) : [...state.grps, g];
+  render();
+};
+$("lvl").onchange = e => { state.lvl = e.target.value; render(); };
+$("fin").onchange = e => { state.fin = e.target.checked; render(); };
+$("onlynew").onchange = e => { state.onlynew = e.target.checked; render(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company careers pages</title>
+<style>
+  :root { color-scheme: light; --line:#e3e3e3; --muted:#666; --accent:#0b57d0; --on-accent:#fff; --bg:#fafafa; --panel:#fff; --text:#222; --border:#ccc; }
+  :root[data-theme=dark] { color-scheme: dark; --line:#33373d; --muted:#a3a9b3; --accent:#8ab4f8; --on-accent:#10233f; --bg:#15171a; --panel:#1e2125; --text:#e6e8eb; --border:#4a5059; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: var(--text); background: var(--bg); }
+  header { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 24px; z-index: 2; }
+  h1 { font-size: 20px; margin: 0 0 10px; }
+  h2 { font-size: 16px; margin: 24px 0 10px; }
+  a { color: var(--accent); }
+  #theme { float: right; font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; }
+  input[type=search] { font: inherit; font-size: 14px; width: 240px; max-width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chips button { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); color: var(--text); padding: 4px 12px; cursor: pointer; }
+  .chips button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .muted { color: var(--muted); font-size: 13px; }
+  main { padding: 4px 24px 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+  .card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .card b { font-size: 14px; }
+  .open { flex: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+  .card.seen { opacity: .72; }
+  .card.seen .open { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 5px 11px; }
+  .seenmark { color: var(--muted); font-size: 13px; }
+  .seenmark button, #clear { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  .open:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+</style>
+<script>
+const wanted = new URLSearchParams(location.search).get("theme");
+document.documentElement.dataset.theme = wanted || localStorage.getItem("jobTheme") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</head>
+<body>
+<header>
+  <button id="theme" type="button"></button>
+  <h1>Company careers pages</h1>
+  <div class="row">
+    <a id="back" href="results.html">← Back to job list</a>
+    <input type="search" id="q" placeholder="Find a company" aria-label="Find a company">
+    <label><input type="checkbox" id="hide"> Hide ones I've seen today</label>
+    <span class="muted" id="progress"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state = Object.assign({ sectors: [], hide: false }, JSON.parse(localStorage.getItem("careerFilters") || "{}"));
+state.sectors = state.sectors.filter(s => DATA.some(d => d.sector === s));
+let q = "";
+// Links opened today. A new day starts an empty list, so everything shows as unseen again.
+const today = () => new Date().toLocaleDateString("en-CA");
+const readSeen = () => { const s = JSON.parse(localStorage.getItem("careersSeen") || "{}"); return s.day === today() ? s.names : []; };
+const setSeen = (name, on) => {
+  const names = readSeen().filter(n => n !== name);
+  localStorage.setItem("careersSeen", JSON.stringify({ day: today(), names: on ? [...names, name] : names }));
+  render();
+};
+const showTheme = () => {
+  const t = document.documentElement.dataset.theme;
+  $("theme").textContent = t === "dark" ? "☀ Light mode" : "☾ Dark mode";
+  $("back").href = "results.html?theme=" + t;
+};
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; localStorage.setItem("jobTheme", t); showTheme();
+};
+showTheme();
+
+function render() {
+  localStorage.setItem("careerFilters", JSON.stringify(state));
+  const seen = readSeen(), all = DATA.flatMap(d => d.companies);
+  const match = c => !(state.hide && seen.includes(c.name)) && c.name.toLowerCase().includes(q);
+  $("hide").checked = state.hide;
+  const n = all.filter(c => seen.includes(c.name)).length;
+  $("progress").innerHTML = `${n} of ${all.length} seen today` + (n ? ' · <button type="button" id="clear">Clear</button>' : "");
+  $("chips").innerHTML = `<button data-s="" aria-pressed="${!state.sectors.length}" class="${state.sectors.length ? "" : "on"}">All sectors</button>` +
+    DATA.map(d => { const on = state.sectors.includes(d.sector); return `<button data-s="${esc(d.sector)}" aria-pressed="${on}" class="${on ? "on" : ""}">${esc(d.sector)} (${d.companies.filter(match).length})</button>`; }).join("");
+  $("list").innerHTML = DATA.filter(d => !state.sectors.length || state.sectors.includes(d.sector)).map(d => {
+    const cs = d.companies.filter(match);
+    return cs.length ? `<h2>${esc(d.sector)} <span class="muted">${cs.length}</span></h2><div class="grid">` + cs.map(c =>
+      `<div class="card${seen.includes(c.name) ? " seen" : ""}"><div><b>${esc(c.name)}</b>${seen.includes(c.name) ? `<div class="seenmark">✓ Seen today · <button type="button" data-undo="${esc(c.name)}" aria-label="Mark ${esc(c.name)} as not seen">Undo</button></div>` : ""}</div>
+       <a class="open" href="${esc(c.url)}" data-name="${esc(c.name)}" target="_blank" rel="noopener" aria-label="Open ${esc(c.name)} careers page">Open jobs</a></div>`).join("") + "</div>" : "";
+  }).join("") || '<p class="muted">Nothing to show. Clear the search box, pick All sectors, or untick the Hide box.</p>';
+}
+$("q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+$("hide").onchange = e => { state.hide = e.target.checked; render(); };
+const opened = e => { const a = e.target.closest("a[data-name]"); if (a && e.button < 2) setTimeout(() => setSeen(a.dataset.name, true)); };
+$("list").addEventListener("click", e => { if (e.target.dataset.undo) setSeen(e.target.dataset.undo, false); else opened(e); });
+$("list").addEventListener("auxclick", opened);  // middle-click
+$("progress").onclick = e => { if (e.target.id === "clear") { localStorage.removeItem("careersSeen"); render(); } };
+addEventListener("focus", render);  // coming back to this tab, including the next morning
+$("chips").onclick = e => {
+  const s = e.target.dataset.s;
+  if (s === undefined) return;
+  state.sectors = !s ? [] : state.sectors.includes(s) ? state.sectors.filter(x => x !== s) : [...state.sectors, s];
+  render();
+};
+render();
+</script>
+</body>
+</html>

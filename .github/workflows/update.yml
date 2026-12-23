@@ -1,0 +1,49 @@
+name: Update job list
+on:
+  schedule:
+    - cron: "17 13 * * *"   # about 6-7 AM in Calgary
+    - cron: "17 21 * * *"   # about 2-3 PM in Calgary
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Bring back jobs saved by the last run
+        uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            seen_jobs.json
+          key: jobs-${{ github.run_id }}
+          restore-keys: jobs-
+      - name: Search for jobs
+        run: python finance_jobs.py
+      - run: python build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Keep the daily schedule switched on
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
